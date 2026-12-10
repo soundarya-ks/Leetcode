@@ -1,0 +1,43 @@
+
+class MyQueue {
+
+    int s1[] = new int[100];
+    int s2[] = new int[100];
+
+    int top = -1;
+    int end = -1;
+
+    public MyQueue() {
+
+    }
+
+    public void push(int x) {
+        s1[++top] = x;
+    }
+
+    public int pop() {
+
+        if (end == -1) {
+            while (top != -1) {
+                s2[++end] = s1[top--];
+            }
+        }
+
+        return s2[end--];
+    }
+
+    public int peek() {
+
+        if (end == -1) {
+            while (top != -1) {
+                s2[++end] = s1[top--];
+            }
+        }
+
+        return s2[end];
+    }
+
+    public boolean empty() {
+        return top == -1 && end == -1;
+    }
+}
